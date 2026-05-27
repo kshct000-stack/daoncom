@@ -1,0 +1,53 @@
+{
+  "entities": {
+    "Inquiry": {
+      "title": "Inquiry",
+      "description": "Customer inquiry or quote request",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Customer name"
+        },
+        "organization": {
+          "type": "string",
+          "description": "Organization name"
+        },
+        "contact": {
+          "type": "string",
+          "description": "Contact info (phone/email)"
+        },
+        "serviceType": {
+          "type": "string",
+          "enum": [
+            "Equipment",
+            "Consulting",
+            "Interior",
+            "Others"
+          ]
+        },
+        "message": {
+          "type": "string",
+          "description": "Detailed message"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "name",
+        "contact",
+        "serviceType",
+        "message",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "inquiries/{inquiryId}": {
+      "schema": "Inquiry",
+      "description": "Collection of customer inquiries"
+    }
+  }
+}

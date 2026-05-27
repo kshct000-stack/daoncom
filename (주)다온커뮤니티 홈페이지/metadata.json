@@ -1,0 +1,8 @@
+{
+  "name": "(주)다온커뮤니티",
+  "description": "다온커뮤니티의 기업 웹사이트 및 상담 문의 관리 시스템. 사무용 기기 유통, 교육 컨설팅, 공간 디자인 서비스를 제공합니다.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

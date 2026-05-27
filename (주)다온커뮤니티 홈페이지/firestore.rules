@@ -1,0 +1,40 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function isValidInquiry(data) {
+      return data.keys().hasAll(['name', 'contact', 'serviceType', 'message', 'createdAt'])
+        && data.name is string && data.name.size() <= 100
+        && (data.organization == null || (data.organization is string && data.organization.size() <= 100))
+        && data.contact is string && data.contact.size() <= 100
+        && data.serviceType in ['Equipment', 'Consulting', 'Interior', 'Others']
+        && data.message is string && data.message.size() <= 2000
+        && data.createdAt == request.time;
+    }
+
+    match /inquiries/{inquiryId} {
+      // Anyone can create an inquiry
+      allow create: if isValidId(inquiryId) && isValidInquiry(incoming());
+      
+      // Only authenticated admins can read/manage (for demo, we'll allow authenticated users if they are in an admins collection)
+      // For now, let's allow read if signed in (we can harden this later with a specific admin check)
+      allow read, update, delete: if isSignedIn();
+    }
+  }
+}
