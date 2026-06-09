@@ -27,16 +27,28 @@ export default function Navbar() {
             </span>
           </div>
           
-          <div className="hidden md:flex space-x-8">
-            {navLinks.map((link) => (
+          <div className="hidden md:flex items-center space-x-6">
+            <div className="space-x-8 flex items-center">
+              {navLinks.map((link) => (
+                <a
+                  key={link.name}
+                  href={link.href}
+                  className="text-slate-600 hover:text-navy-800 font-medium transition-colors"
+                >
+                  {link.name}
+                </a>
+              ))}
               <a
-                key={link.name}
-                href={link.href}
-                className="text-slate-600 hover:text-navy-800 font-medium transition-colors"
+                href="https://blog.naver.com/daon2027"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#03C75A] hover:text-[#02b34a] font-semibold flex items-center gap-1.5 transition-colors text-sm"
+                title="공식 네이버 블로그"
               >
-                {link.name}
+                <span className="w-2 h-2 rounded-full bg-[#03C75A] animate-pulse"></span>
+                네이버 블로그
               </a>
-            ))}
+            </div>
             <Link 
               to="/admin" 
               className="px-4 py-2 bg-navy-950 text-white rounded-lg hover:bg-navy-800 transition-colors text-sm"
@@ -74,6 +86,16 @@ export default function Navbar() {
                 {link.name}
               </a>
             ))}
+            <a
+              href="https://blog.naver.com/daon2027"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setIsOpen(false)}
+              className="block px-3 py-4 text-base font-medium text-[#03C75A] hover:bg-emerald-50/50 rounded-md flex items-center gap-2"
+            >
+              <span className="inline-block px-1.5 py-0.5 text-[10px] font-extrabold bg-[#03C75A] text-white rounded">BLOG</span>
+              네이버 공식 블로그
+            </a>
              <Link 
               to="/admin" 
               onClick={() => setIsOpen(false)}

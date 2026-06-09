@@ -1,4 +1,4 @@
-import { Mail, Phone, MapPin } from 'lucide-react';
+import { Globe, Phone, MapPin } from 'lucide-react';
 import Logo from './Logo';
 
 export default function Footer() {
@@ -20,7 +20,15 @@ export default function Footer() {
               최고의 제품과 솔루션으로 내일의 비즈니스를 준비하겠습니다.
             </p>
             <div className="flex space-x-4">
-              {/* Social links could go here */}
+              <a
+                href="https://blog.naver.com/daon2027"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-white/5 hover:bg-white/10 text-white rounded-xl border border-white/10 text-xs font-semibold transition-all hover:border-[#03C75A]/40"
+              >
+                <span className="w-5 h-5 rounded-md bg-[#03C75A] text-white font-extrabold flex items-center justify-center text-[10px] tracking-tighter">N</span>
+                네이버 공식 블로그
+              </a>
             </div>
           </div>
 
@@ -39,8 +47,19 @@ export default function Footer() {
                 </div>
               </li>
               <li className="flex items-center gap-3">
-                <Mail size={18} className="text-soft-green" />
-                <span>daon2027@naver.com</span>
+                <Globe size={18} className="text-soft-green" />
+                <span>daoncom.co</span>
+              </li>
+              <li className="flex items-center gap-3">
+                <span className="w-[18px] h-[18px] rounded bg-[#03C75A] text-white font-extrabold flex items-center justify-center text-[9px] tracking-widest flex-shrink-0">N</span>
+                <a 
+                  href="https://blog.naver.com/daon2027" 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  className="hover:text-[#03C75A] transition-colors"
+                >
+                  blog.naver.com/daon2027
+                </a>
               </li>
             </ul>
           </div>

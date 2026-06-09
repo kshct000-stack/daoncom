@@ -1,5 +1,5 @@
 import { motion } from 'motion/react';
-import { MapPin, History, Target, Phone, Mail, Building } from 'lucide-react';
+import { MapPin, History, Target, Phone, Globe, ChevronRight } from 'lucide-react';
 
 export default function AboutUs() {
   return (
@@ -101,17 +101,37 @@ export default function AboutUs() {
                 <p className="text-xs text-slate-400 mt-3">평일 09:00 - 18:00</p>
               </div>
 
-              <div className="bg-white/5 p-6 rounded-2xl border border-white/10 hover:bg-white/10 transition-colors">
-                <Mail className="text-soft-green mb-4" size={32} />
-                <p className="text-xs text-slate-500 uppercase tracking-widest mb-2">Email</p>
-                <p className="text-sm font-medium">daon2027@naver.com</p>
-              </div>
+              <a
+                href="https://daoncom.co"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bg-white/5 p-6 rounded-2xl border border-white/10 hover:bg-white/10 hover:border-white/20 transition-all flex flex-col justify-between group"
+              >
+                <div>
+                  <Globe className="text-soft-green mb-4" size={32} />
+                  <p className="text-xs text-slate-500 uppercase tracking-widest mb-2">Homepage</p>
+                  <p className="text-sm font-medium">daoncom.co</p>
+                </div>
+                <p className="text-xs text-slate-400 mt-4 group-hover:underline flex items-center gap-1">
+                  홈페이지 바로가기 <ChevronRight size={12} />
+                </p>
+              </a>
 
-              <div className="bg-white/5 p-6 rounded-2xl border border-white/10 hover:bg-white/10 transition-colors">
-                <Building className="text-soft-green mb-4" size={32} />
-                <p className="text-xs text-slate-500 uppercase tracking-widest mb-2">Business</p>
-                <p className="text-sm font-medium break-keep">학교/관공서 <br />전담 시스템 운영</p>
-              </div>
+              <a
+                href="https://blog.naver.com/daon2027"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bg-white/5 p-6 rounded-2xl border border-white/10 hover:bg-white/10 hover:border-[#03C75A]/30 transition-all flex flex-col justify-between group"
+              >
+                <div>
+                  <div className="w-8 h-8 rounded-lg bg-[#03C75A] text-white flex items-center justify-center font-extrabold text-sm mb-4">N</div>
+                  <p className="text-xs text-slate-500 uppercase tracking-widest mb-2">Naver Blog</p>
+                  <p className="text-sm font-medium">daon2027</p>
+                </div>
+                <p className="text-xs text-[#03C75A] font-semibold mt-4 group-hover:underline flex items-center gap-1">
+                  블로그 바로가기 <ChevronRight size={12} />
+                </p>
+              </a>
             </div>
           </div>
         </div>

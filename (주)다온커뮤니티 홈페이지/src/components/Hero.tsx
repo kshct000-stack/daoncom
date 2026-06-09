@@ -26,18 +26,26 @@ export default function Hero() {
               교육 기기 유통부터 공간 디자인, 맞춤형 컨설팅까지. <br className="hidden md:block" />
               인프라와 전문성으로 기업과 학교의 혁신적인 성장을 원스톱으로 지원합니다.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4">
+            <div className="flex flex-col sm:flex-row flex-wrap gap-4">
               <a
                 href="#contact"
-                className="px-10 py-5 bg-navy-950 text-white rounded-2xl font-bold text-lg hover:bg-navy-900 transition-all flex items-center justify-center gap-2 shadow-lg shadow-navy-950/20"
+                className="px-8 py-4 bg-navy-950 text-white rounded-2xl font-bold text-lg hover:bg-navy-900 transition-all flex items-center justify-center gap-2 shadow-lg shadow-navy-950/20"
               >
-                상담 문의하기 <ArrowRight size={22} />
+                상담 문의하기 <ArrowRight size={20} />
               </a>
               <a
                 href="#services"
-                className="px-10 py-5 border-2 border-slate-200 text-slate-700 rounded-2xl font-bold text-lg hover:border-navy-800 hover:text-navy-800 transition-all flex items-center justify-center gap-2"
+                className="px-8 py-4 border-2 border-slate-200 text-slate-700 rounded-2xl font-bold text-lg hover:border-navy-800 hover:text-navy-800 transition-all flex items-center justify-center gap-2"
               >
-                대표 사업 보기 <ChevronRight size={22} />
+                대표 사업 보기 <ChevronRight size={20} />
+              </a>
+              <a
+                href="https://blog.naver.com/daon2027"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-8 py-4 border-2 border-emerald-200 text-emerald-700 rounded-2xl font-bold text-lg hover:border-[#03C75A] hover:bg-emerald-50/30 transition-all flex items-center justify-center gap-2"
+              >
+                네이버 블로그 <ChevronRight size={20} className="text-[#03C75A]" />
               </a>
             </div>
           </motion.div>
